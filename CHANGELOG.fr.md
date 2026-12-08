@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=49cf3fe4ee32106264d761b1009ef6072301d680cc1aada2b11eb7b920eb653c -->
+<!-- phil-dev source-sha256=e2f767f91de17835131af0cd8c541c9591cf8bdeeaeebe410f09e86c942dcb83 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/qa-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.2.0-alpha.
+
+### Ajouté
+
+- Les gabarits Twig `@PhilQa/questions.html.twig` et `question.html.twig`, avec leur propre mise en page et leurs
+  messages anglais et français dans le domaine `phil_qa` : la liste avec ses ordres et ses pages, et la page avec la
+  réponse acceptée d'abord, les votes du lecteur, le motif d'une fermeture et l'origine d'un doublon. Les corps se
+  montrent en texte brut tant que l'application ne remplace pas le bloc `post_body` ; ses formulaires vont dans
+  `post_actions` et `answer_form`.
 
 ## 0.1.0-alpha - 2026-12-02
 
