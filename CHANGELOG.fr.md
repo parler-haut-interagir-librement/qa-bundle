@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e2f767f91de17835131af0cd8c541c9591cf8bdeeaeebe410f09e86c942dcb83 -->
+<!-- phil-dev source-sha256=0914bbae51ffca8ca8ed7d2bbbac952ceeebae5f2fa081c0b0f79da64b9a9d9f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,15 @@ Tous les changements notables de `phil/qa-bundle` seront consignés dans ce fich
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.1-alpha - 2026-12-22
 
-La prochaine version est la 0.2.0-alpha.
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
+
+## 0.2.0-alpha - 2026-12-08
 
 ### Ajouté
 
