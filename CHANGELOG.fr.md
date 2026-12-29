@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=36baf222c7e7908aecb59cbfc187dcb921058de5e4e263c890dfd622e0c1827a -->
+<!-- phil-dev source-sha256=03f7bf39e595daa44bf64141ed1a6c1757931962b81c7275fab005cdbb26fe76 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,35 @@
 Tous les changements notables de `phil/qa-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne ; elle s'arrête si deux d'entre elles ne diffèrent que par des
+espaces finales. Voir [Mise à niveau depuis 0.3](doc/fr/installation.md#mise-à-niveau-depuis-03). Sur PostgreSQL, il n'y
+a rien à exécuter.
+
+### Modifié
+
+- `doctrine/dbal` passe des dépendances de développement aux dépendances : l'écouteur des clés lit ses plateformes.
+  L'ORM l'installe déjà.
+- Les dépendances de développement acceptent `phil/reputation` 0.2 en plus de la 0.1.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` vote et répond après `Ann`, et n'enlève plus les votes d'`Ann` ; effacer l'une n'efface
+  plus l'autre, et la section `News` n'est plus listée pour `news` : ces colonnes ne fixaient aucune collation, si bien
+  qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Ce qui est à un membre n'est jamais lu, compté ni enlevé sous un identifiant qui ne diffère que par des espaces
+  finales, que `utf8mb4_bin` ignore : voter pour le second des deux lève la `UniqueConstraintViolationException` de
+  Doctrine.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/qa.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
 
 ## 0.3.0-alpha - 2026-12-26
 
